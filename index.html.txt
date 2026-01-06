@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>U.S.50 Motors - BMW M Series</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      color: #ffffff;
+      background: #0b0b0b;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url("background2.jpg") center/cover no-repeat;
+      opacity: 0.35;
+      z-index: -1;
+      filter: brightness(1.15) blur(6px);
+    }
+
+    header {
+      background-color: rgba(0,0,0,0.85);
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(200,200,200,0.3);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 40px;
+      color: #ffffff;
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px #b3b3b3;
+    }
+
+    header .info {
+      margin: 6px 0 0;
+      font-size: 18px;
+      color: #cfcfcf;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      background-color: rgba(20,20,20,0.9);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #b3b3b3;
+      box-shadow: 0 0 15px rgba(150,150,150,0.2);
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 22px;
+      border-radius: 6px;
+      border: 1px solid #b3b3b3;
+      transition: 0.3s;
+      background: #1a1a1a;
+    }
+
+    nav a:hover {
+      background-color: #d9d9d9;
+      color: #000;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #d9d9d9;
+    }
+
+    section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 34px;
+      color: #ffffff;
+      margin-bottom: 40px;
+      text-shadow: 0 0 8px #b3b3b3;
+    }
+
+    .car-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+    }
+
+    .car-box {
+      position: relative;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid #b3b3b3;
+      border-radius: 14px;
+      width: 300px;
+      transition: 0.4s;
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .car-box:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 0 25px #c0c0c0;
+      border-color: #ffffff;
+    }
+
+    .car-box img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 2px solid #b3b3b3;
+      transition: 0.3s;
+    }
+
+    .models {
+      padding: 15px 10px;
+    }
+
+    .models h3 {
+      margin: 8px 0 6px;
+      color: #ffffff;
+      font-size: 24px;
+      text-shadow: 0 0 6px #b3b3b3;
+    }
+
+    .models p {
+      margin: 4px 0;
+      font-size: 16px;
+      color: #cfcfcf;
+    }
+
+    .location,
+    .colors {
+      font-size: 14px;
+      color: #ffffff;
+      margin-top: 6px;
+    }
+
+    .price-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .car-box:hover .price-overlay {
+      opacity: 1;
+    }
+
+    footer {
+      background-color: #111;
+      color: #ffffff;
+      padding: 30px 20px;
+      text-align: center;
+      border-top: 1px solid #b3b3b3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .moving-line {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      box-sizing: border-box;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      background-color: #000;
+      color: #ffffff;
+      font-size: 18px;
+      padding: 5px 0;
+    }
+
+    .moving-line span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: moveText 15s linear infinite;
+    }
+
+    @keyframes moveText {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Back to Top Button */
+    #backToTop {
+      position: fixed;
+      bottom: 40px;
+      right: 30px;
+      padding: 12px 18px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background-color: #1a1a1a;
+      color: #fff;
+      cursor: pointer;
+      display: none;
+      z-index: 200;
+      box-shadow: 0 0 15px #b3b3b3;
+    }
+
+    #backToTop:hover {
+      background-color: #d9d9d9;
+      color: #000;
+    }
+
+    /* Filter Buttons */
+    .filter-buttons {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .filter-buttons button {
+      padding: 8px 16px;
+      margin: 5px;
+      border: 1px solid #b3b3b3;
+      border-radius: 6px;
+      background: #1a1a1a;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .filter-buttons button:hover {
+      background: #d9d9d9;
+      color: #000;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>U.S.50 Motors</h1>
+  <p class="info">Premium BMW M Series Cars – Dubai</p>
+</header>
+
+<nav>
+  <a href="#coupes">Coupes & Sedans</a>
+  <a href="#suvs">SUVs & SAVs</a>
+  <a href="#hybrids">Hybrid & Electric</a>
+  <a href="#contact">Contact</a>
+  <a href="#about">About</a>
+</nav>
+
+<!-- Filter Buttons -->
+<div class="filter-buttons">
+  <button data-filter="all">All</button>
+  <button data-filter="coupes">Coupes & Sedans</button>
+  <button data-filter="suvs">SUVs & SAVs</button>
+  <button data-filter="hybrids">Hybrid & Electric</button>
+</div>
+
+<!-- Coupes & Sedans Section -->
+<section id="coupes">
+  <h2>Coupes & Sedans</h2>
+  <div class="car-container">
+    <div class="car-box">
+      <img src="m3.jpg" alt="BMW M3 E90">
+      <div class="models">
+        <h3>BMW M3 E90 (2007)</h3>
+        <p>Classic BMW M3 with 414 HP, rear-wheel drive, perfect for enthusiasts.</p>
+        <p class="location">Location: Dubai Mall</p>
+        <p class="colors">Colors: Red, Black, White</p>
+      </div>
+      <div class="price-overlay">From: AED 350,000</div>
+    </div>
+
+    <div class="car-box">
+      <img src="G80.jpg" alt="BMW M3 G80">
+      <div class="models">
+        <h3>BMW M3 G80 (2024)</h3>
+        <p>Latest generation M3 with 503 HP, advanced tech, luxurious interior.</p>
+        <p class="location">Location: Mall of the Emirates</p>
+        <p class="colors">Colors: Blue, White, Black</p>
+      </div>
+      <div class="price-overlay">From: AED 420,000</div>
+    </div>
+  </div>
+</section>
+
+<!-- SUVs & SAVs Section -->
+<section id="suvs">
+  <h2>SUVs & SAVs</h2>
+  <div class="car-container">
+    <div class="car-box">
+      <img src="X5.jpg" alt="BMW X5 M F85">
+      <div class="models">
+        <h3>BMW X5 M F85 (2018)</h3>
+        <p>Powerful SUV with sporty handling, luxury interior, ideal for family and performance.</p>
+        <p class="location">Location: Dubai Marina</p>
+        <p class="colors">Colors: Black, White, Silver</p>
+      </div>
+      <div class="price-overlay">From: AED 580,000</div>
+    </div>
+  </div>
+</section>
+
+<!-- Hybrid & Electric Section -->
+<section id="hybrids">
+  <h2>Hybrid & Electric</h2>
+  <div class="car-container">
+    <div class="car-box">
+      <img src="m50.jpg" alt="BMW iX M50">
+      <div class="models">
+        <h3>BMW iX M50 (2024)</h3>
+        <p>Fully electric SUV with 536 HP, futuristic design, zero emissions, and advanced tech.</p>
+        <p class="location">Location: Dubai Mall</p>
+        <p class="colors">Colors: White, Black, Silver</p>
+      </div>
+      <div class="price-overlay">From: AED 700,000</div>
+    </div>
+  </div>
+</section>
+
+<hr>
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: sales@us50motors.com</p>
+  <p>Branch 1: +971 50 1111111 (Dubai Mall)</p>
+  <p>Branch 2: +971 50 2222222 (Mall of the Emirates)</p>
+  <p>Branch 3: +971 50 3333333 (Dubai Marina)</p>
+</section>
+<hr>
+
+<section id="about">
+  <h2>About U.S.50 Motors</h2>
+  <p>U.S.50 Motors has been a trusted dealer of premium BMW M Series vehicles in Dubai since 2010. Our showrooms are located in Dubai’s top malls, offering easy access and luxurious experience. We specialize in both classic and latest BMW models, ensuring quality, authenticity, and unmatched customer service.</p>
+  <p><strong>Certifications:</strong> Authorized BMW Partner, ISO 9001 Certified, UAE Road Safety Approved.</p>
+  <p>Our mission is to provide enthusiasts and collectors with a curated selection of vehicles that combine performance, style, and comfort.</p>
+</section>
+
+<footer>
+  &copy; 2025 U.S.50 Motors – Dubai
+  <div class="moving-line"><span>Thanks for the visit! &nbsp;&nbsp;&nbsp;&nbsp;Visit us for premium BMW M Series vehicles in Dubai.</span></div>
+</footer>
+
+<!-- Back to Top -->
+<button id="backToTop">⬆️ Top</button>
+
+<script>
+  // Smooth Scroll with sticky nav offset
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      const offset = 70;
+      const topPos = target.offsetTop - offset;
+      window.scrollTo({ top: topPos, behavior: 'smooth' });
+    });
+  });
+
+  // Back to Top Button
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.style.display = window.scrollY > 400 ? 'block' : 'none';
+  });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Car Image Zoom on Hover (for mobile fallback)
+  document.querySelectorAll('.car-box img').forEach(img => {
+    img.addEventListener('mouseenter', () => img.style.transform = 'scale(1.1)');
+    img.addEventListener('mouseleave', () => img.style.transform = 'scale(1)');
+  });
+
+  // Price Overlay Click Toggle (mobile-friendly)
+  document.querySelectorAll('.car-box').forEach(box => {
+    box.addEventListener('click', () => {
+      const overlay = box.querySelector('.price-overlay');
+      overlay.style.opacity = overlay.style.opacity === '1' ? '0' : '1';
+    });
+  });
+
+  // Filter Cars
+  const filterButtons = document.querySelectorAll('.filter-buttons button');
+  const carContainers = document.querySelectorAll('.car-container');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+      carContainers.forEach(container => {
+        const section = container.closest('section');
+        if(filter === 'all' || section.id === filter){
+          container.style.display = 'flex';
+        } else {
+          container.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Dynamic year in footer
+  document.querySelector('footer').innerHTML = document.querySelector('footer').innerHTML.replace(/2025/, new Date().getFullYear());
+</script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE>
+<html>
+<style>
+.container{
+	align items:left;
+	background-color:dark grey ;
+	border:2px solid black;
+	padding; 25 px;
+	gap:15 px ;
+	width:300%;
+	align-item:right;
+	<text>"home,about,services,contact"text-color:white;
+}
+.container h1 {
+	text : align : center;
+	text-color:blue;
+	text-style:bold;
+
+}
+.container p {
+	text-color:light blue 
+}
+.container img{
+	width:200px;
+	border-radius:15 px ;
+}
+</style>
+</head>
+<body>
+<div class "container">
+<h1>"welcome to my website"
+</h1>
+<p>
+the website is built using HTML and CSS </p>
+<img scr = urlpp.jpg ; alt ="sample image">
+</div></body>
+<tabel>
+<tr>
+<th>
+<style>
+width :250 px;text"employee"
+background-color: blue:left;
+text-color:white ;</style>style></hr>
+<hr>"jane,marketing,seo"width:75 px 
+<
